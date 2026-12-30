@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Calculate a token price or market cap, compare two cryptocurrencies and see how changes in circulating supply affect valuation."
+    />
+    <meta name="theme-color" content="#116b56" />
+    <title>Market Cap Calculator | MyCoinStarter</title>
+    <link rel="canonical" href="https://mycoinstarter.com/crypto-market-cap-calculator" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyCoinStarter" />
+    <meta property="og:url" content="https://mycoinstarter.github.io/mycoinstarter-market-cap-calculator/" />
+    <meta property="og:title" content="Market Cap Calculator | MyCoinStarter" />
+    <meta
+      property="og:description"
+      content="Calculate a token price or market cap, compare two cryptocurrencies and see how changes in circulating supply affect valuation."
+    />
+    <meta
+      property="og:image"
+      content="https://mycoinstarter.github.io/mycoinstarter-market-cap-calculator/assets/market-cap-preview.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="MyCoinStarter Market Cap Calculator. Open source, works offline. A rising curve above stacks of coins and a calculator."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Market Cap Calculator | MyCoinStarter" />
+    <meta
+      name="twitter:description"
+      content="Calculate a token price or market cap, compare two cryptocurrencies and see how changes in circulating supply affect valuation."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mycoinstarter.github.io/mycoinstarter-market-cap-calculator/assets/market-cap-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="MyCoinStarter Market Cap Calculator. Open source, works offline. A rising curve above stacks of coins and a calculator."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/market-cap.css" />
+    <script defer src="js/market-cap-math.js"></script>
+    <script defer src="js/market-cap.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#ci-form">Skip to calculator</a>
+    <header class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="./index.html" aria-label="MyCoinStarter Market Cap Calculator">
+          <img src="assets/favicon.svg" width="38" height="38" alt="" />
+          <span>
+            MyCoin<span>Starter</span>
+          </span>
+        </a>
+        <nav aria-label="Navigation">
+          <a href="#ci-form">Calculator</a>
+          <a href="#how-it-works">How it works</a>
+          <a class="original-site" href="https://mycoinstarter.com/">MyCoinStarter.com ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell seo-main">
+      <div id="ci">
+        <header class="ci-intro">
+          <p class="eyebrow">MYCOINSTARTER · CRYPTO VALUATION</p>
+          <h1>Market Cap Calculator</h1>
+          <p>
+            What would a token be worth at a $1 billion market cap? Try a target price, compare two coins or see how
+            future token unlocks change the result.
+          </p>
+        </header>
+        <noscript>Enable JavaScript to calculate a scenario in your browser.</noscript>
+        <div class="ci-layout">
+          <form id="ci-form" class="ci-box" autocomplete="off">
+            <div class="ci-row">
+              <h2>Your scenario</h2>
+              <button type="reset">Reset</button>
+            </div>
+            <label>
+              Calculate
+              <select name="mode">
+                <option value="cap">Price at a target market cap</option>
+                <option value="price">Market cap at a target price</option>
+                <option value="compare">Match Coin B’s market cap</option>
+              </select>
+            </label>
+            <label>
+              Currency
+              <select name="currency">
+                <option>USD</option>
+                <option>EUR</option>
+                <option>GBP</option>
+                <option>RON</option>
+                <option>AED</option>
+                <option>AUD</option>
+                <option>BRL</option>
+                <option>CAD</option>
+                <option>CHF</option>
+                <option>EGP</option>
+                <option>IDR</option>
+                <option>INR</option>
+                <option>JPY</option>
+                <option>MXN</option>
+                <option>PLN</option>
+                <option>SAR</option>
+                <option>TRY</option>
+                <option>VND</option>
+              </select>
+            </label>
+            <label>
+              <span id="price-label">Current price per token</span>
+              <input name="price" type="number" step="any" min="0" required value="0.01" />
+            </label>
+            <label>
+              Current circulating supply
+              <input name="supply" type="number" step="any" min="0" required value="10000000000" />
+            </label>
+            <label>
+              Future circulating supply (optional)
+              <input name="futureSupply" type="number" step="any" min="0" placeholder="Same as current supply" />
+            </label>
+            <div id="cap-fields">
+              <label>
+                Target market cap
+                <input name="target" type="number" step="any" min="0" required value="1000000000" />
+              </label>
+              <div class="ci-actions presets" aria-label="Market cap targets">
+                <button type="button" data-cap="1e7">10M</button>
+                <button type="button" data-cap="1e8">100M</button>
+                <button type="button" data-cap="1e9">1B</button>
+                <button type="button" data-cap="1e10">10B</button>
+              </div>
+            </div>
+            <div id="price-fields" hidden>
+              <label>
+                Target price per token
+                <input type="number" name="targetPrice" step="any" required min="0" value="0.1" />
+              </label>
+            </div>
+            <div id="compare-fields" hidden>
+              <label>
+                Coin B price per token
+                <input type="number" name="otherPrice" step="any" required min="0" value="2" />
+              </label>
+              <label>
+                Coin B circulating supply
+                <input type="number" name="otherSupply" step="any" required min="0" value="500000000" />
+              </label>
+            </div>
+            <p class="ci-note">Use the same currency for all prices. No live quotes or currency conversion.</p>
+            <p role="alert" id="ci-error" hidden></p>
+            <button type="submit" id="ci-jump">View scenario ↓</button>
+          </form>
+          <div class="results">
+            <section class="ci-box" id="ci-result" aria-label="Scenario results">
+              <div class="ci-row">
+                <span id="ci-horizon"></span>
+                <span id="ci-unit"></span>
+              </div>
+              <strong id="ci-total" aria-live="polite"></strong>
+              <div class="ci-stats">
+                <div>
+                  <span id="secondary"></span>
+                  <b id="secondary-value"></b>
+                </div>
+                <div>
+                  Price multiple
+                  <b id="multiple"></b>
+                </div>
+                <div>
+                  Price change
+                  <b id="change"></b>
+                </div>
+              </div>
+              <h3>Market cap comparison</h3>
+              <div id="bars"></div>
+              <p class="ci-note" id="effect"></p>
+              <div class="ci-actions">
+                <button type="button" id="ci-link">Copy scenario link</button>
+                <button type="button" id="ci-image">Save image</button>
+                <button type="button" id="ci-csv">Export CSV</button>
+              </div>
+              <p class="ci-note" id="message" role="status">Shared links include the values you enter.</p>
+            </section>
+            <section class="ci-box">
+              <h2>Price milestones</h2>
+              <p class="ci-note">Choose a multiple of the current price to explore that scenario.</p>
+              <div class="ci-scroll">
+                <table class="seo-table">
+                  <thead>
+                    <tr>
+                      <th>Multiple</th>
+                      <th>Token price</th>
+                      <th>Required market cap</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+              <p class="ci-note">Uses the future circulating supply, or today’s supply if left blank.</p>
+            </section>
+          </div>
+        </div>
+        <section class="ci-box ci-help" id="how-it-works">
+          <h2>How market cap works</h2>
+          <p>
+            Multiply the token price by the circulating supply. At $0.01 each, 10 billion tokens have a market cap of
+            $100 million.
+          </p>
+          <details>
+            <summary>What happens if the supply doubles?</summary>
+            <p>
+              Divide the target market cap by the future circulating supply. A $1 billion valuation implies $0.10 per
+              token with 10 billion tokens in circulation, or $0.05 with 20 billion. Use the optional supply field to
+              try unlocks or burns.
+            </p>
+          </details>
+          <details>
+            <summary>How can I compare two coins?</summary>
+            <p>
+              Select “Match Coin B’s market cap” and enter the price and circulating supply of each coin. The
+              calculator divides Coin B’s market cap by Coin A’s future supply. A lower unit price alone says little
+              about relative valuation.
+            </p>
+          </details>
+          <details>
+            <summary>How do I read the price multiple?</summary>
+            <p>
+              Divide the implied price by the current price. A 2× price means a 100% increase. A 0.5× price means a 50%
+              decrease.
+            </p>
+          </details>
+          <details>
+            <summary>Does a $1 billion market cap mean $1 billion was invested?</summary>
+            <p>
+              No. The latest market price values all circulating tokens. Trading a large amount could move that price,
+              especially in a market with limited liquidity.
+            </p>
+          </details>
+          <p>
+            <a href="https://mycoinstarter.com/crypto-market-cap-guide">
+              Explore the Market Cap &amp; Tokenomics guide ↗
+            </a>
+          </p>
+        </section>
+        <section class="ci-box ci-next">
+          <h2>Explore the full MyCoinStarter platform</h2>
+          <p>
+            MyCoinStarter is a free educational platform for crypto investors, with investment guides, financial
+            calculators, portfolio planning, exchange comparisons and daily crypto news.
+          </p>
+          <a class="seo-cta" href="https://mycoinstarter.com/">Visit MyCoinStarter ↗</a>
+          <p>
+            <a class="original-link" href="https://mycoinstarter.com/crypto-market-cap-calculator">
+              Try the original online calculator ↗
+            </a>
+          </p>
+        </section>
+        <p class="disclaimer">
+          Hypothetical scenarios only. Results exclude fees and taxes. This calculator does not provide investment
+          advice.
+        </p>
+      </div>
+    </main>
+    <footer class="shell footer">
+      <div>
+        <strong>MyCoinStarter</strong>
+        <p>
+          A standalone tool from
+          <a href="https://mycoinstarter.com/">mycoinstarter.com</a>
+          .
+        </p>
+        <p>Runs locally. No accounts, analytics or wallet connections.</p>
+      </div>
+      <div class="social-group">
+        <span>Follow us</span>
+        <div class="social-links">
+          <a
+            href="https://x.com/MyCoinStarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on X (opens in a new tab)"
+            title="X"
+          >
+            <img src="assets/social/x.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://www.youtube.com/@MyCoinStarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on YouTube (opens in a new tab)"
+            title="YouTube"
+          >
+            <img src="assets/social/youtube.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://www.tiktok.com/@my.coin.starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on TikTok (opens in a new tab)"
+            title="TikTok"
+          >
+            <img src="assets/social/tiktok.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://substack.com/@mycoinstarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on Substack (opens in a new tab)"
+            title="Substack"
+          >
+            <img src="assets/social/substack.svg" width="20" height="20" alt="" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
